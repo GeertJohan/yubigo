@@ -475,7 +475,6 @@ func (ya *YubiAuth) Verify(otp string) (yr *YubiResponse, ok bool, err error) {
 			return yr, false, errors.New("The api server could not get requested number of syncs during before timeout")
 		case "REPLAYED_REQUEST":
 			panic("Unexpected. This status should've been catched in the worker response loop.")
-			return yr, false, errors.New("The api server has seen this unique request before. If you receive this error, you might be the victim of a man-in-the-middle attack.")
 		default:
 			return yr, false, fmt.Errorf("Unknown status parameter (%s) sent by api server.", status)
 		}
